@@ -18,6 +18,6 @@ El encabezado y el pie se repiten en cada página: un cambio ahí va en todos lo
 
 ## Antes de publicar
 
-- Cargar el WhatsApp en `js/config.js`. Sin ese dato, el formulario avisa que no está activado.
+- Confirmar que el WhatsApp de `js/config.js` sea el correcto. Si se deja vacío, el formulario avisa que no está activado.
 - Revisar con Karina lo marcado como `CONFIRMAR CON KARINA` en el HTML.
 - Mantener los créditos de las fotos (`creditos.html` y pie de página).
