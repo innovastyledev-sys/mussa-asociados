@@ -1,0 +1,97 @@
+---
+import EnlaceSituacion from "./EnlaceSituacion.astro";
+import { ESTUDIO } from "../data/contacto";
+import { listaSituaciones } from "../data/situaciones";
+
+const ruta = Astro.url.pathname.replace(/\/?$/, "/");
+const actual = (destino: string) => (ruta === destino ? "page" : undefined);
+const enSituacion = listaSituaciones.some((situacion) => situacion.ruta === ruta);
+---
+
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="logo" href="/">
+      <img src="/logo/km-horizontal-color.svg" alt={`${ESTUDIO}, ir a Inicio`} width="777" height="140" />
+    </a>
+    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <div class="menu-situaciones">
+        <button
+          type="button"
+          class={enSituacion ? "actual" : undefined}
+          aria-expanded="false"
+          aria-controls="menu-lista">¿Qué necesitás?</button
+        >
+        <ul class="menu-lista" id="menu-lista">
+          {
+            listaSituaciones.map((situacion) => (
+              <li>
+                <EnlaceSituacion situacion={situacion} actual={situacion.ruta === ruta} />
+              </li>
+            ))
+          }
+          <li class="menu-karina">
+            <a href="/sobre-karina/" aria-current={actual("/sobre-karina/")}>
+              <span>¿Quién te va a acompañar?</span>
+              <strong>Conocé a Karina</strong>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <a class="boton" href="/contacto/" aria-current={actual("/contacto/")}>Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const botonMenu = document.querySelector<HTMLButtonElement>(".abrir-menu")!;
+  const menu = document.querySelector<HTMLElement>(".menu")!;
+  const botonSituaciones = document.querySelector<HTMLButtonElement>(".menu-situaciones > button")!;
+
+  function mostrarMenu(abierto: boolean) {
+    menu.classList.toggle("abierto", abierto);
+    botonMenu.setAttribute("aria-expanded", String(abierto));
+    botonMenu.textContent = abierto ? "Cerrar" : "Menú";
+  }
+
+  function mostrarSituaciones(abierto: boolean) {
+    botonSituaciones.setAttribute("aria-expanded", String(abierto));
+  }
+
+  const situacionesAbiertas = () => botonSituaciones.getAttribute("aria-expanded") === "true";
+
+  botonMenu.addEventListener("click", () => {
+    mostrarMenu(!menu.classList.contains("abierto"));
+  });
+
+  botonSituaciones.addEventListener("click", () => {
+    mostrarSituaciones(!situacionesAbiertas());
+  });
+
+  // Se cierra al salir con el teclado. En pantallas chicas el panel es parte del menú.
+  const pantallaGrande = window.matchMedia("(min-width: 901px)");
+  document.querySelector<HTMLElement>(".encabezado")!.addEventListener("focusout", (evento) => {
+    const destino = evento.relatedTarget as Element | null;
+    if (!destino) return;
+    if (pantallaGrande.matches && !destino.closest(".menu-situaciones")) mostrarSituaciones(false);
+    if (!destino.closest(".encabezado")) mostrarMenu(false);
+  });
+
+  // Se cierra al tocar afuera, al elegir una opción o con Escape.
+  document.addEventListener("click", (evento) => {
+    const destino = evento.target as Element;
+    if (!destino.closest(".menu-situaciones")) mostrarSituaciones(false);
+    if (!destino.closest(".encabezado") || destino.closest(".menu a")) mostrarMenu(false);
+  });
+
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key !== "Escape") return;
+    if (situacionesAbiertas()) {
+      mostrarSituaciones(false);
+      botonSituaciones.focus();
+    } else if (menu.classList.contains("abierto")) {
+      mostrarMenu(false);
+      botonMenu.focus();
+    }
+  });
+</script>

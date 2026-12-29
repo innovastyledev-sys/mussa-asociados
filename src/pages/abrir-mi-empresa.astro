@@ -1,0 +1,71 @@
+---
+import Comparacion from "../components/Comparacion.astro";
+import Pasos from "../components/Pasos.astro";
+import Sigue from "../components/Sigue.astro";
+import Temas from "../components/Temas.astro";
+import PaginaSituacion from "../layouts/PaginaSituacion.astro";
+---
+
+<PaginaSituacion
+  tema="empresa"
+  titulo="Abrir una empresa en Paraguay: S.A. y EAS"
+  descripcion="Constitución de S.A. y EAS en Paraguay. Te ayudamos a elegir la sociedad, preparar los documentos y acompañar el día a día de tu empresa."
+  bajada="Elegimos juntos el tipo de sociedad, preparamos los documentos y te acompañamos después de abrir."
+  alt="Vista de los edificios de Asunción"
+>
+  {/*
+    CONFIRMAR CON KARINA. La comparación sale de la Ley 6480/2020 y del comparativo de sociedades
+    del Ministerio de Industria y Comercio (mic.gov.py y eas.mic.gov.py), consultados el 29/12/2026.
+  */}
+  <Comparacion
+    titulo="¿Qué sociedad te conviene?"
+    texto="Depende de cuántos son y de cómo quieren decidir. Ninguna de las dos exige un capital mínimo, pero tiene que alcanzar para lo que la empresa va a hacer."
+    opciones={[
+      { sigla: "EAS", nombre: "Empresa por Acciones Simplificadas" },
+      { sigla: "S.A.", nombre: "Sociedad Anónima" },
+    ]}
+    filas={[
+      { tema: "Quiénes la forman", valores: ["Una persona o más", "Dos o más"] },
+      {
+        tema: "Cómo se constituye",
+        valores: ["En línea, con documento privado o con escritura pública", "Con escritura pública"],
+      },
+      {
+        tema: "Quién la administra",
+        valores: ["Un representante legal", "Uno o más directores, elegidos en asamblea"],
+      },
+      { tema: "Síndico, quien controla la gestión", valores: ["Opcional", "Obligatorio"] },
+    ]}
+  >
+    <h3>¿No sabés cuál elegir?</h3>
+    <p>Es lo más común. Nos contás tu proyecto y lo definimos antes de firmar nada.</p>
+  </Comparacion>
+  <Temas
+    corta
+    fondo="marfil"
+    titulo="Qué hacemos para abrir tu empresa"
+    temas={[
+      { titulo: "Elegir la sociedad", texto: "Comparamos las opciones con tu proyecto en la mano." },
+      { titulo: "Preparar los documentos", texto: "Te decimos qué necesitás y redactamos lo que haga falta." },
+      { titulo: "Constituirla", texto: "Nos ocupamos de la constitución de la S.A. o la EAS." },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Pasos
+    titulo="Cómo se abre una empresa"
+    pasos={[
+      { titulo: "Consulta", texto: "Nos contás qué vas a hacer y con quién." },
+      { titulo: "Documentos", texto: "Reunimos los datos y papeles de cada socio." },
+      { titulo: "Constitución", texto: "Se firma y se presenta la sociedad." },
+      { titulo: "Empresa lista", texto: "Repasamos juntos qué sigue para empezar a operar." },
+    ]}
+  />
+  <Sigue
+    titulo="Después de abrir"
+    texto="Seguimos con vos en contratos, dictámenes y las consultas del día a día."
+    enlaces={[
+      { nombre: "Firmar un contrato", ruta: "/firmar-un-contrato/" },
+      { nombre: "Vengo de otro país", ruta: "/vivir-en-paraguay/" },
+    ]}
+  />
+</PaginaSituacion>

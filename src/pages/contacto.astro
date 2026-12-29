@@ -1,0 +1,31 @@
+---
+import Contacto from "../components/Contacto.astro";
+import Pasos from "../components/Pasos.astro";
+import { CIUDADES } from "../data/contacto";
+import Pagina from "../layouts/Pagina.astro";
+---
+
+<Pagina
+  titulo="Contacto"
+  descripcion="Contanos tu caso. Respondemos dentro de las 48 horas. Atención de 9 a 17 h con turno previo, desde Asunción."
+>
+  <Contacto principal marfil />
+
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Pasos
+    titulo="Cómo sigue tu consulta"
+    pasos={[
+      { titulo: "Nos llega tu mensaje", texto: "Lo leemos y te respondemos dentro de las 48 horas." },
+      { titulo: "Coordinamos un turno", texto: "A distancia o a domicilio, de 9 a 17 h." },
+      { titulo: "Hablamos", texto: "Nos contás tu caso y te explicamos qué opciones tenés." },
+      { titulo: "Decidís", texto: "Sabés cuáles son los pasos antes de empezar." },
+    ]}
+  />
+
+  <section class="seccion fondo-azul">
+    <div class="contenedor temas">
+      <h2>Zonas de atención</h2>
+      <p class="ciudades">{CIUDADES}</p>
+    </div>
+  </section>
+</Pagina>

@@ -1,0 +1,72 @@
+---
+import Caminos from "../components/Caminos.astro";
+import Pasos from "../components/Pasos.astro";
+import Sigue from "../components/Sigue.astro";
+import Temas from "../components/Temas.astro";
+import PaginaSituacion from "../layouts/PaginaSituacion.astro";
+---
+
+<PaginaSituacion
+  tema="paraguay"
+  titulo="Residencia y cédula en Paraguay"
+  descripcion="Residencia temporal y permanente, cédula paraguaya, radicación de inversionistas y legalizaciones, con los pasos explicados en orden."
+  bajada="Te explicamos los pasos en orden y qué documentos necesitás para tu residencia."
+  alt="Pasaporte, llaves y lista de documentos para la residencia"
+>
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Caminos
+    titulo="Qué trámite necesitás"
+    texto="Depende de cuánto tiempo pensás quedarte y de qué venís a hacer."
+    caminos={[
+      {
+        situacion: "Vengo por un tiempo",
+        tramite: "Residencia temporal",
+        texto: "Para vivir en el país durante un período determinado.",
+      },
+      {
+        situacion: "Quiero quedarme",
+        tramite: "Residencia permanente",
+        texto: "Para quienes eligen Paraguay como su lugar estable.",
+      },
+      {
+        situacion: "Necesito mi documento",
+        tramite: "Cédula paraguaya",
+        texto: "El documento de identidad que vas a usar en tus trámites de todos los días.",
+      },
+      {
+        situacion: "Vengo a invertir",
+        tramite: "Radicación de inversionistas",
+        texto: "Para quienes llegan con un proyecto de inversión o una empresa.",
+      },
+    ]}
+  />
+  <Temas
+    corta
+    fondo="marfil"
+    titulo="Qué hacemos por tu residencia"
+    temas={[
+      { titulo: "Orientarte", texto: "Vemos tu situación y te decimos qué trámite corresponde." },
+      { titulo: "Ordenar tus documentos", texto: "Te armamos la lista según tu país y tu caso." },
+      { titulo: "Legalizaciones", texto: "Te ayudamos a que tus papeles tengan validez en Paraguay." },
+      { titulo: "Acompañar el trámite", texto: "Te avisamos cómo sigue en cada etapa." },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Pasos
+    titulo="Cómo se tramita la residencia"
+    pasos={[
+      { titulo: "Consulta", texto: "Podés hacerla antes de viajar." },
+      { titulo: "Documentos en tu país", texto: "Reunís los papeles que conviene traer listos." },
+      { titulo: "Residencia", texto: "Presentamos tu solicitud." },
+      { titulo: "Cédula", texto: "Tramitamos tu documento paraguayo." },
+    ]}
+  />
+  <Sigue
+    titulo="Ya instalado"
+    texto="Cuando llega el momento de trabajar o tener tu lugar, seguimos con vos."
+    enlaces={[
+      { nombre: "Abrir mi empresa", ruta: "/abrir-mi-empresa/" },
+      { nombre: "Comprar o alquilar", ruta: "/comprar-vender-alquilar/" },
+    ]}
+  />
+</PaginaSituacion>

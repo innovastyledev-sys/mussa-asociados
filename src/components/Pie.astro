@@ -1,0 +1,49 @@
+---
+import { ESTUDIO, WHATSAPP, enlaceWhatsapp } from "../data/contacto";
+import { listaSituaciones } from "../data/situaciones";
+---
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie-columnas">
+      <img src="/logo/km-vertical-fondo-oscuro.svg" alt={ESTUDIO} width="220" height="107" />
+      <nav aria-label="Situaciones">
+        <h2>¿Qué necesitás?</h2>
+        <ul>
+          {
+            listaSituaciones.map(({ ruta, nombre }) => (
+              <li>
+                <a href={ruta}>{nombre}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-label="El estudio">
+        <h2>El estudio</h2>
+        <ul>
+          <li><a href="/sobre-karina/">Sobre Karina</a></li>
+          <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+          {
+            WHATSAPP && (
+              <li>
+                <a href={enlaceWhatsapp("Hola, quiero hacer una consulta.")} target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </nav>
+    </div>
+    <div class="pie-final">
+      <p>Asunción, Paraguay</p>
+      <p><a class="enlace-suelto" href="/privacidad/">Política de privacidad</a></p>
+      <p>
+        Fotos: FF MM (CC BY-SA) y Mmangan333 (CC BY), adaptadas.{" "}
+        <a href="/creditos/">Créditos de imágenes</a>
+      </p>
+    </div>
+  </div>
+</footer>

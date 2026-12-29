@@ -1,0 +1,62 @@
+---
+import Definiciones from "../components/Definiciones.astro";
+import Pasos from "../components/Pasos.astro";
+import Sigue from "../components/Sigue.astro";
+import Temas from "../components/Temas.astro";
+import PaginaSituacion from "../layouts/PaginaSituacion.astro";
+---
+
+<PaginaSituacion
+  tema="herencia"
+  titulo="Sucesiones y herencias en Paraguay"
+  descripcion="Sucesiones con y sin testamento, declaratoria de herederos, partición de bienes y planificación patrimonial en Paraguay."
+  bajada="Te acompañamos con calma, para que cada familiar entienda qué pasa y qué sigue."
+  alt="Álbum familiar con una llave antigua sobre una mesa"
+>
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Definiciones
+    titulo="Lo primero que hay que saber"
+    definiciones={[
+      {
+        termino: "Qué es una sucesión",
+        texto:
+          "Es el proceso por el que los bienes de una persona que falleció pasan a sus herederos. Se puede hacer con testamento o sin él.",
+      },
+      {
+        termino: "Qué es la declaratoria de herederos",
+        texto: "Es el trámite que reconoce quiénes heredan.",
+      },
+    ]}
+  />
+  <Temas
+    corta
+    fondo="marfil"
+    titulo="Qué hacemos en una sucesión"
+    temas={[
+      { titulo: "Juicio sucesorio", texto: "Llevamos la sucesión, haya testamento o no." },
+      {
+        titulo: "Declaratoria de herederos",
+        texto: "Presentamos lo necesario para que se reconozca a cada heredero.",
+      },
+      {
+        titulo: "Partición de bienes",
+        texto: "Ayudamos a repartir los bienes de forma clara para todos.",
+      },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Pasos
+    titulo="Cómo se hace una sucesión"
+    pasos={[
+      { titulo: "Consulta", texto: "Nos contás quiénes son los familiares y qué bienes hay." },
+      { titulo: "Documentos", texto: "Reunimos los papeles de la familia y de los bienes." },
+      { titulo: "Declaratoria", texto: "Se reconoce quiénes heredan." },
+      { titulo: "Partición", texto: "Se reparten los bienes entre los herederos." },
+    ]}
+  />
+  <Sigue
+    titulo="Planificar a futuro"
+    texto="También podés dejar tu patrimonio ordenado hoy, para cuidar a tu familia y evitar problemas más adelante."
+    enlaces={[{ nombre: "Consultar cómo planificar", ruta: "#contacto" }]}
+  />
+</PaginaSituacion>

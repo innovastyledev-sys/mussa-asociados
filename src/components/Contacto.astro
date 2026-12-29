@@ -1,0 +1,164 @@
+---
+import { WHATSAPP, enlaceWhatsapp } from "../data/contacto";
+import { situaciones, type Tema } from "../data/situaciones";
+
+interface Props {
+  /** Situación que aparece elegida en el formulario. */
+  tema?: Tema;
+  marfil?: boolean;
+  /** En la página de Contacto es el título principal. */
+  principal?: boolean;
+}
+
+const { tema, marfil = false, principal = false } = Astro.props;
+const Titulo = principal ? "h1" : "h2";
+---
+
+<section class:list={["seccion", { "fondo-marfil": marfil }]} id="contacto">
+  <div class="contenedor contacto">
+    <div class="texto">
+      <Titulo>Contanos tu caso</Titulo>
+      <p class="bajada">Escribinos qué te pasa, con tus palabras. Te respondemos dentro de las 48 horas.</p>
+      <dl class="datos">
+        <dt>Horario</dt>
+        <dd>De 9 a 17 h, con turno previo</dd>
+        <dt>Desde</dt>
+        <dd>Asunción, Paraguay</dd>
+      </dl>
+      {
+        WHATSAPP && (
+          <p>
+            <a
+              class="enlace-suelto"
+              href={enlaceWhatsapp("Hola, quiero hacer una consulta.")}
+              target="_blank"
+              rel="noopener"
+            >
+              Escribir directo por WhatsApp
+            </a>
+          </p>
+        )
+      }
+    </div>
+    <form class="formulario" novalidate>
+      <div>
+        <label for="nombre">Tu nombre</label>
+        <input
+          id="nombre"
+          name="nombre"
+          autocomplete="name"
+          required
+          aria-describedby="nombre-error"
+          data-falta="Escribí tu nombre."
+        />
+        <p class="error" id="nombre-error" hidden></p>
+      </div>
+      <div>
+        <label for="lugar">Ciudad o país (opcional)</label>
+        <input id="lugar" name="lugar" />
+      </div>
+      <div class="completo">
+        <label for="tema">¿Qué necesitás?</label>
+        <select id="tema" name="tema">
+          {
+            Object.entries(situaciones).map(([clave, { nombre }]) => (
+              <option data-tema={clave} selected={clave === tema}>
+                {nombre}
+              </option>
+            ))
+          }
+          <option data-tema="otro" selected={!tema}>Otra consulta</option>
+        </select>
+      </div>
+      <div class="completo">
+        <label for="mensaje">Tu consulta</label>
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          required
+          aria-describedby="mensaje-error"
+          data-falta="Contanos brevemente qué necesitás."></textarea>
+        <p class="error" id="mensaje-error" hidden></p>
+      </div>
+      <div class="completo">
+        <button class="boton" type="submit">Continuar en WhatsApp</button>
+      </div>
+      <p class="completo estado" role="status" hidden></p>
+      <p class="completo nota">
+        No incluyas números de cuenta ni contraseñas. Mirá cómo usamos tus datos en la{" "}
+        <a href="/privacidad/">política de privacidad</a>.
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { WHATSAPP, enlaceWhatsapp } from "../data/contacto";
+
+  type Campo = HTMLInputElement | HTMLTextAreaElement;
+
+  const formulario = document.querySelector<HTMLFormElement>(".formulario")!;
+  const estado = formulario.querySelector<HTMLElement>(".estado")!;
+  const obligatorios = [...formulario.querySelectorAll<Campo>("[data-falta]")];
+
+  // /contacto/?tema=herencia deja el tema elegido.
+  const tema = new URLSearchParams(location.search).get("tema");
+  if (tema) {
+    const opcion = formulario.querySelector<HTMLOptionElement>(
+      `option[data-tema="${CSS.escape(tema)}"]`,
+    );
+    if (opcion) opcion.selected = true;
+  }
+
+  function marcarError(campo: Campo, mensaje: string) {
+    const error = document.getElementById(`${campo.id}-error`)!;
+    campo.setAttribute("aria-invalid", String(Boolean(mensaje)));
+    error.textContent = mensaje;
+    error.hidden = !mensaje;
+  }
+
+  obligatorios.forEach((campo) => {
+    campo.addEventListener("input", () => {
+      if (campo.value.trim()) marcarError(campo, "");
+    });
+  });
+
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    estado.hidden = true;
+
+    const vacios = obligatorios.filter((campo) => !campo.value.trim());
+    obligatorios.forEach((campo) => {
+      marcarError(campo, vacios.includes(campo) ? campo.dataset.falta! : "");
+    });
+    if (vacios.length) {
+      vacios[0].focus();
+      return;
+    }
+
+    if (!WHATSAPP) {
+      estado.textContent = "Tu consulta no se envió: el formulario todavía no está activado.";
+      estado.hidden = false;
+      return;
+    }
+
+    const datos = new FormData(formulario);
+    const dato = (nombre: string) => String(datos.get(nombre)).trim();
+    const lineas = [
+      `Hola, soy ${dato("nombre")}.`,
+      `Tema: ${dato("tema")}`,
+      ...(dato("lugar") ? [`Escribo desde: ${dato("lugar")}`] : []),
+      "",
+      dato("mensaje"),
+    ];
+
+    const direccion = enlaceWhatsapp(lineas.join("\n"));
+    window.open(direccion, "_blank", "noopener");
+
+    estado.innerHTML =
+      'Abrimos WhatsApp con tu consulta escrita. Falta que toques "Enviar" ahí. ' +
+      '¿No se abrió? <a target="_blank" rel="noopener">Abrir WhatsApp</a>';
+    estado.querySelector("a")!.href = direccion;
+    estado.hidden = false;
+  });
+</script>

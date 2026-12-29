@@ -1,23 +1,40 @@
 # Karina Mussa & Asociados
 
-Sitio web en HTML, CSS y JavaScript, sin dependencias ni compilación.
+Sitio web hecho con [Astro](https://astro.build).
 
 ## Verlo en la computadora
 
-Abrí `index.html` en el navegador.
+Hace falta Node 22.12 o más nuevo.
+
+```sh
+npm install     # solo la primera vez
+npm run dev     # deja el sitio en http://127.0.0.1:5510
+```
+
+Los cambios se ven al guardar. Para generar la versión que se publica, en la carpeta `dist/`:
+
+```sh
+npm run build
+npm run preview # para revisarla antes de publicar
+```
 
 ## Estructura
 
-- `*.html`: una página por archivo, según `sitemap.md`
-- `css/estilos.css`: colores, tipografías y diseño
-- `js/config.js`: número de WhatsApp
-- `js/sitio.js`: menú, fotos de Inicio y formulario
-- `img/`: fotos, íconos y logos
-
-El encabezado y el pie se repiten en cada página: un cambio ahí va en todos los archivos.
+- `src/pages/`: una página por archivo, según `sitemap.md`
+- `src/layouts/`: la base común de las páginas (encabezado, pie y formulario)
+- `src/components/`: las partes que se repiten
+- `src/data/`: WhatsApp y zonas (`contacto.ts`), las seis situaciones y las preguntas
+- `src/styles/estilos.css`: colores, tipografías y diseño
+- `src/assets/fuentes/`: tipografías de la marca, configuradas en `astro.config.mjs`
+- `src/assets/fotos/`: fotos. Astro genera los tamaños para celular y computadora
+- `public/`: logos e íconos
 
 ## Antes de publicar
 
-- Confirmar que el WhatsApp de `js/config.js` sea el correcto. Si se deja vacío, el formulario avisa que no está activado.
-- Revisar con Karina lo marcado como `CONFIRMAR CON KARINA` en el HTML.
-- Mantener los créditos de las fotos (`creditos.html` y pie de página).
+- Revisar con Karina lo marcado como `CONFIRMAR CON KARINA` en `src/pages/`.
+- Mantener los créditos de las fotos (`src/pages/creditos.astro` y pie de página).
+- Las direcciones suponen que el sitio está en la raíz del dominio. Si va en una subcarpeta, hay que configurar `base` en Astro y ajustar los enlaces.
+
+## Versión de Astro
+
+Está fijada en la 7.3 porque las siguientes piden una versión de Node más nueva (22.23.4 o superior).

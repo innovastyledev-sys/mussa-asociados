@@ -1,0 +1,53 @@
+---
+import Pasos from "../components/Pasos.astro";
+import Temas from "../components/Temas.astro";
+import PaginaSituacion from "../layouts/PaginaSituacion.astro";
+---
+
+<PaginaSituacion
+  tema="inmueble"
+  titulo="Compraventa y alquiler de inmuebles en Paraguay"
+  descripcion="Compraventas, alquileres y trámites registrales de inmuebles en Paraguay. Revisamos papeles y contratos antes de que firmes."
+  bajada="Revisamos los papeles y el contrato antes de que te comprometas."
+  alt="Casa colonial paraguaya con galería y puerta azul"
+>
+  <Temas
+    titulo="Cómo te ayudamos con un inmueble"
+    temas={[
+      { titulo: "Compraventa", texto: "Te acompañamos tanto si comprás como si vendés." },
+      { titulo: "Alquiler", texto: "Cuidamos el contrato de quien alquila y de quien da en alquiler." },
+      { titulo: "Trámites registrales", texto: "Nos ocupamos de las gestiones ante el registro." },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Temas
+    grande
+    fondo="azul"
+    titulo="Qué mirar antes de firmar"
+    texto="Tres preguntas que conviene responder con tiempo."
+    temas={[
+      {
+        titulo: "¿Quién es el dueño?",
+        texto: "Quien firma tiene que ser el titular o tener autorización.",
+      },
+      {
+        titulo: "¿Tiene deudas o embargos?",
+        texto: "La propiedad no tiene que arrastrar problemas que después sean tuyos.",
+      },
+      {
+        titulo: "¿Qué dice el contrato?",
+        texto: "El precio, los plazos y las condiciones tienen que ser los que acordaste.",
+      },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Pasos
+    titulo="Cómo se compra o se alquila"
+    pasos={[
+      { titulo: "Consulta", texto: "Nos contás qué operación querés hacer." },
+      { titulo: "Verificación", texto: "Revisamos los papeles de la propiedad." },
+      { titulo: "Contrato", texto: "Lo redactamos o lo revisamos con vos." },
+      { titulo: "Trámite registral", texto: "Hacemos la gestión que corresponda ante el registro." },
+    ]}
+  />
+</PaginaSituacion>

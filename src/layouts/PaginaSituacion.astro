@@ -1,0 +1,24 @@
+---
+import Pagina from "./Pagina.astro";
+import Contacto from "../components/Contacto.astro";
+import PortadaInterna from "../components/PortadaInterna.astro";
+import { situaciones, type Tema } from "../data/situaciones";
+
+interface Props {
+  tema: Tema;
+  titulo: string;
+  descripcion: string;
+  bajada: string;
+  /** Descripción de la foto para quien no la puede ver. */
+  alt: string;
+}
+
+const { tema, titulo, descripcion, bajada, alt } = Astro.props;
+const { nombre, foto } = situaciones[tema];
+---
+
+<Pagina titulo={titulo} descripcion={descripcion}>
+  <PortadaInterna titulo={nombre} bajada={bajada} boton="Consultar" foto={foto} alt={alt} />
+  <slot />
+  <Contacto tema={tema} marfil />
+</Pagina>

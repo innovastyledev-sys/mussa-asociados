@@ -1,0 +1,30 @@
+---
+interface Props {
+  titulo: string;
+  texto: string;
+  /** Lo que diría la persona y el trámite que le corresponde. */
+  caminos: { situacion: string; tramite: string; texto: string }[];
+}
+
+const { titulo, texto, caminos } = Astro.props;
+---
+
+<section class="seccion">
+  <div class="contenedor">
+    <h2>{titulo}</h2>
+    <p class="bajada">{texto}</p>
+    <ul class="caminos">
+      {
+        caminos.map((camino) => (
+          <li>
+            <p class="caminos-situacion">“{camino.situacion}”</p>
+            <div>
+              <h3>{camino.tramite}</h3>
+              <p>{camino.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

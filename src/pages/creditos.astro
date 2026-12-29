@@ -1,0 +1,65 @@
+---
+import PaginaLegal from "../layouts/PaginaLegal.astro";
+
+const fotoTorres = "https://commons.wikimedia.org/wiki/File:ASUNCI%C3%93N_Asunci%C3%B3n_Paraguay.jpg";
+
+const fotos = [
+  {
+    nombre: "Portada de Inicio:",
+    autor: "imagen generada a partir de una foto real. Foto original de FF MM",
+    licencia: "CC BY-SA 3.0",
+    enlaceLicencia: "https://creativecommons.org/licenses/by-sa/3.0/deed.es",
+    original: fotoTorres,
+  },
+  {
+    nombre: "Edificios de Asunción:",
+    autor: "FF MM",
+    licencia: "CC BY-SA 3.0",
+    enlaceLicencia: "https://creativecommons.org/licenses/by-sa/3.0/deed.es",
+    original: fotoTorres,
+    cambios: "Recortada y reducida.",
+  },
+  {
+    nombre: "Asunción con árboles en flor:",
+    autor: "FF MM",
+    licencia: "CC BY-SA 4.0",
+    enlaceLicencia: "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+    original: "https://commons.wikimedia.org/wiki/File:Asunci%C3%B3n_Paraguay_I.jpg",
+    cambios: "Recortada y reducida.",
+  },
+  {
+    nombre: "Ñandutí:",
+    autor: "imagen generada a partir de una foto real. Foto original de Mmangan333",
+    licencia: "CC BY 4.0",
+    enlaceLicencia: "https://creativecommons.org/licenses/by/4.0/deed.es",
+    original: "https://commons.wikimedia.org/wiki/File:Nanduti_lace_Raleigh_Lace_Museum.jpg",
+  },
+];
+---
+
+<PaginaLegal
+  titulo="Créditos de imágenes"
+  descripcion="Autores y licencias de las fotos usadas en este sitio."
+>
+  <h2>Fotos con licencia Creative Commons</h2>
+  <ul>
+    {
+      fotos.map((foto) => (
+        <li>
+          <strong>{foto.nombre}</strong> {foto.autor},{" "}
+          <a href={foto.enlaceLicencia} target="_blank" rel="noopener">{foto.licencia}</a>, en{" "}
+          <a href={foto.original} target="_blank" rel="noopener">Wikimedia Commons</a>.
+          {foto.cambios && ` ${foto.cambios}`}
+        </li>
+      ))
+    }
+  </ul>
+  <p>
+    Las versiones modificadas de las fotos CC BY-SA se comparten con la misma licencia que su original.
+  </p>
+
+  <h2>Las demás imágenes</h2>
+  <p>
+    Las otras imágenes y los íconos se generaron para la marca. Los textos que aparecen en los documentos son ejemplos, no modelos legales.
+  </p>
+</PaginaLegal>

@@ -1,0 +1,59 @@
+---
+import manos from "../assets/fotos/manos.webp";
+import Pasos from "../components/Pasos.astro";
+import Sigue from "../components/Sigue.astro";
+import Temas from "../components/Temas.astro";
+import TemasConFoto from "../components/TemasConFoto.astro";
+import PaginaSituacion from "../layouts/PaginaSituacion.astro";
+---
+
+<PaginaSituacion
+  tema="contrato"
+  titulo="Revisión de contratos en Paraguay"
+  descripcion="Revisión y redacción de contratos y dictámenes legales en Paraguay. Entendé qué firmás antes de comprometerte."
+  bajada="Antes de firmar, revisemos juntos el contrato."
+  alt="Contrato y lapicera sobre una mesa de madera"
+>
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Temas
+    titulo="Qué podemos hacer con tu contrato"
+    temas={[
+      { titulo: "Revisar", texto: "Leemos el contrato que te pasaron y te explicamos a qué te comprometés." },
+      { titulo: "Redactar", texto: "Escribimos el contrato que necesitás, con lo que ya acordaste." },
+      {
+        titulo: "Dictamen legal",
+        texto: "Una opinión por escrito sobre una duda concreta, para decidir con respaldo.",
+      },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <TemasConFoto
+    titulo="Qué revisamos en un contrato"
+    foto={manos}
+    alt="Una persona firma un contrato mientras otra espera del otro lado de la mesa"
+    temas={[
+      { titulo: "Obligaciones", texto: "Qué tiene que hacer cada parte." },
+      { titulo: "Plazos", texto: "Desde cuándo rige, hasta cuándo y si se renueva solo." },
+      { titulo: "Pagos", texto: "Cuánto, cuándo y qué pasa si alguien se atrasa." },
+      { titulo: "Cómo se termina", texto: "Qué hace falta para salir del contrato." },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Pasos
+    titulo="Cómo es la revisión"
+    pasos={[
+      { titulo: "Nos mandás el contrato", texto: "También nos contás qué te preocupa." },
+      { titulo: "Lo revisamos", texto: "Marcamos lo que conviene aclarar o cambiar." },
+      { titulo: "Te lo explicamos", texto: "En palabras comunes, punto por punto." },
+      { titulo: "Decidís", texto: "Firmás, pedís cambios o lo dejás pasar." },
+    ]}
+  />
+  <Sigue
+    titulo="Para empresas"
+    texto="Si tu empresa firma seguido, podemos acompañarte todos los días con contratos y dictámenes."
+    enlaces={[
+      { nombre: "Consultar por mi empresa", ruta: "#contacto" },
+      { nombre: "Abrir mi empresa", ruta: "/abrir-mi-empresa/" },
+    ]}
+  />
+</PaginaSituacion>

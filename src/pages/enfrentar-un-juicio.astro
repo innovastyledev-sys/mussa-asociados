@@ -1,0 +1,49 @@
+---
+import Consigna from "../components/Consigna.astro";
+import Pasos from "../components/Pasos.astro";
+import Temas from "../components/Temas.astro";
+import PaginaSituacion from "../layouts/PaginaSituacion.astro";
+---
+
+<PaginaSituacion
+  tema="juicio"
+  titulo="Defensa en juicios civiles y penales en Paraguay"
+  descripcion="Defensa y representación en causas civiles y penales en Paraguay, ante tribunales y el Ministerio Público. Te explicamos qué opciones tenés."
+  bajada="Te escuchamos y te explicamos qué opciones tenés."
+  alt="Carpetas ordenadas y un cuaderno con notas para una audiencia"
+>
+  <Temas
+    titulo="En qué casos te representamos"
+    temas={[
+      { titulo: "Juicios civiles", texto: "Te representamos si te demandaron o si necesitás demandar." },
+      {
+        titulo: "Conflictos patrimoniales",
+        texto: "Defendemos lo que es tuyo cuando hay un desacuerdo por bienes o dinero.",
+      },
+      {
+        titulo: "Causas penales",
+        texto: "Defensa técnica y representación ante tribunales y el Ministerio Público.",
+      },
+      { titulo: "Querellas", texto: "Te acompañamos para presentarla y seguirla." },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Consigna
+    titulo="Qué hacer primero"
+    pasos={[
+      { titulo: "Guardá lo que recibiste", texto: "Notificaciones, mensajes, contratos y comprobantes." },
+      { titulo: "Anotá las fechas", texto: "Cuándo te llegó cada papel. Los plazos importan." },
+      { titulo: "Consultá antes de responder", texto: "Así sabés qué conviene decir y qué opciones tenés." },
+    ]}
+  />
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Pasos
+    titulo="Cómo llevamos tu caso"
+    pasos={[
+      { titulo: "Te escuchamos", texto: "Nos contás qué pasó, sin apuro." },
+      { titulo: "Vemos opciones", texto: "Te decimos qué se puede lograr y qué no." },
+      { titulo: "Definimos la estrategia", texto: "Acordamos juntos cómo seguir." },
+      { titulo: "Te representamos", texto: "Te avisamos cómo avanza el caso." },
+    ]}
+  />
+</PaginaSituacion>

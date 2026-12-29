@@ -1,0 +1,16 @@
+---
+import type { Situacion } from "../data/situaciones";
+
+interface Props {
+  situacion: Situacion;
+  actual?: boolean;
+}
+
+const { situacion, actual = false } = Astro.props;
+---
+
+<a href={situacion.ruta} aria-current={actual ? "page" : undefined}>
+  <img src={situacion.icono} alt="" width="96" height="96" />
+  <strong>{situacion.nombre}</strong>
+  <span>{situacion.resumen}</span>
+</a>

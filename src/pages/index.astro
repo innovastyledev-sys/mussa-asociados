@@ -1,0 +1,138 @@
+---
+import { Image } from "astro:assets";
+import flores from "../assets/fotos/asuncion-flores.webp";
+import hero from "../assets/fotos/hero.webp";
+import CitaKarina from "../components/CitaKarina.astro";
+import Contacto from "../components/Contacto.astro";
+import EnlaceSituacion from "../components/EnlaceSituacion.astro";
+import Pasos from "../components/Pasos.astro";
+import Preguntas from "../components/Preguntas.astro";
+import { CIUDADES } from "../data/contacto";
+import { preguntas } from "../data/preguntas";
+import { listaSituaciones } from "../data/situaciones";
+import Pagina from "../layouts/Pagina.astro";
+---
+
+<Pagina
+  descripcion="Abogada en Asunción, Paraguay. Empresas, contratos, residencia, sucesiones, inmuebles y juicios, con cada paso explicado en palabras simples."
+>
+  <section class="portada">
+    <Image
+      src={hero}
+      alt="Escritorio de madera frente a una ventana con vista a Asunción"
+      widths={[600, 1000, 1600, 2400]}
+      sizes="(max-width: 760px) 135vw, (max-width: 1330px) 1330px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="contenedor">
+      <h1>Tu respaldo legal en Paraguay</h1>
+      <p class="bajada">
+        Empresas, residencia, herencias, inmuebles y juicios, con cada paso explicado en palabras simples.
+      </p>
+      <div class="botones">
+        <a class="boton" href="#contacto">Contanos tu caso</a>
+        <a class="boton boton-linea" href="#situaciones">Ver en qué ayudamos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="situaciones">
+    <div class="contenedor">
+      <h2>¿Qué necesitás?</h2>
+      <div class="situaciones">
+        <ul class="situaciones-lista">
+          {
+            listaSituaciones.map((situacion) => (
+              <li>
+                <EnlaceSituacion situacion={situacion} />
+              </li>
+            ))
+          }
+        </ul>
+        <div class="situaciones-fotos" aria-hidden="true">
+          {
+            listaSituaciones.map(({ foto }, posicion) => (
+              <Image
+                class={posicion === 0 ? "visible" : undefined}
+                src={foto}
+                alt=""
+                widths={[1200, 1600]}
+                sizes="1200px"
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* CONFIRMAR CON KARINA: contenido propuesto */}
+  <Pasos
+    marfil
+    titulo="Cómo trabajamos"
+    texto="Un tema legal se puede resolver con calma cuando sabés qué sigue."
+    pasos={[
+      { titulo: "Nos contás", texto: "Nos escribís qué te pasa y coordinamos un turno." },
+      { titulo: "Vemos opciones", texto: "Te decimos qué se puede lograr y qué no." },
+      { titulo: "Ordenamos los pasos", texto: "Sabés qué documentos traer y qué viene después." },
+      { titulo: "Te acompañamos", texto: "Te avisamos cómo sigue tu trámite hasta el final." },
+    ]}
+  />
+
+  <CitaKarina titulo="Quiénes somos">
+    <p class="presentacion">
+      Karina Mussa es abogada y ejerce en Paraguay desde diciembre de&nbsp;2018. Acompaña a personas, familias y empresas que tienen que tomar una decisión con respaldo legal.
+    </p>
+    <a class="boton boton-linea" href="/sobre-karina/">Conocer a Karina</a>
+  </CitaKarina>
+
+  <section class="seccion">
+    <div class="contenedor dos">
+      <Image
+        class="foto"
+        src={flores}
+        alt="Vista de Asunción con árboles en flor"
+        widths={[600, 900, 1600]}
+        sizes="(max-width: 760px) 140vw, 850px"
+      />
+      <div class="texto">
+        <h2>Dónde atendemos</h2>
+        <p class="ciudades">{CIUDADES}</p>
+        <p>Atendemos con turno previo, a distancia o a domicilio si lo coordinamos antes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion-corta fondo-marfil">
+    <div class="contenedor temas">
+      <div>
+        <h2>Preguntas frecuentes</h2>
+        <p><a class="enlace-suelto" href="/preguntas-frecuentes/">Ver todas las preguntas</a></p>
+      </div>
+      <Preguntas preguntas={[preguntas.turno, preguntas.otroPais, preguntas.resultado, preguntas.pago]} />
+    </div>
+  </section>
+
+  <Contacto />
+</Pagina>
+
+<script>
+  // La foto acompaña a la situación que se está mirando.
+  // Al principio solo se descarga la primera; las demás, cuando hacen falta.
+  const fotos = document.querySelectorAll<HTMLImageElement>(".situaciones-fotos img");
+  let elegida = 0;
+
+  async function mostrarFoto(posicion: number) {
+    elegida = posicion;
+    fotos.forEach((foto) => (foto.loading = "eager"));
+    await fotos[posicion].decode().catch(() => {});
+    if (elegida !== posicion) return;
+    fotos.forEach((foto, i) => foto.classList.toggle("visible", i === posicion));
+  }
+
+  document.querySelectorAll(".situaciones-lista a").forEach((enlace, posicion) => {
+    enlace.addEventListener("mouseenter", () => mostrarFoto(posicion));
+    enlace.addEventListener("focus", () => mostrarFoto(posicion));
+  });
+</script>

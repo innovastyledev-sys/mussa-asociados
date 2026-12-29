@@ -1,0 +1,5 @@
+Cormorant: Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+Montserrat: Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+
+Las dos se distribuyen con la SIL Open Font License, versión 1.1: https://openfontlicense.org
+Son los archivos de Google Fonts, solo con los caracteres latinos.

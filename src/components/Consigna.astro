@@ -1,0 +1,24 @@
+---
+interface Props {
+  titulo: string;
+  pasos: { titulo: string; texto: string }[];
+}
+
+const { titulo, pasos } = Astro.props;
+---
+
+<section class="seccion fondo-azul">
+  <div class="contenedor">
+    <h2>{titulo}</h2>
+    <ol class="consigna">
+      {
+        pasos.map((paso) => (
+          <li>
+            <h3>{paso.titulo}</h3>
+            <p>{paso.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+---
+interface Props {
+  titulo: string;
+  texto: string;
+  opciones: [{ sigla: string; nombre: string }, { sigla: string; nombre: string }];
+  filas: { tema: string; valores: [string, string] }[];
+}
+
+const { titulo, texto, opciones, filas } = Astro.props;
+---
+
+<section class="seccion">
+  <div class="contenedor">
+    <h2>{titulo}</h2>
+    <p class="bajada">{texto}</p>
+    {/* En el celular las filas pasan a grilla: los role conservan la tabla para los lectores de pantalla */}
+    <table class="comparacion" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <td role="cell"></td>
+          {
+            opciones.map(({ sigla, nombre }) => (
+              <th scope="col" role="columnheader">
+                <strong>{sigla}</strong>
+                <span>{nombre}</span>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {
+          filas.map(({ tema, valores }) => (
+            <tr role="row">
+              <th scope="row" role="rowheader">{tema}</th>
+              {valores.map((valor) => (
+                <td role="cell">{valor}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <div class="comparacion-nota">
+      <slot />
+    </div>
+  </div>
+</section>

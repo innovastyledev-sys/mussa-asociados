@@ -1,0 +1,19 @@
+---
+interface Props {
+  temas: { titulo: string; texto: string }[];
+  grande?: boolean;
+}
+
+const { temas, grande = false } = Astro.props;
+---
+
+<dl class:list={["temas-lista", { grande }]}>
+  {
+    temas.map((tema) => (
+      <div>
+        <dt>{tema.titulo}</dt>
+        <dd>{tema.texto}</dd>
+      </div>
+    ))
+  }
+</dl>

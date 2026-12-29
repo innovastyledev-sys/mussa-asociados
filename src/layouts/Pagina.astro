@@ -1,0 +1,41 @@
+---
+import "../styles/estilos.css";
+import { Font } from "astro:assets";
+import Encabezado from "../components/Encabezado.astro";
+import Pie from "../components/Pie.astro";
+import { ESTUDIO } from "../data/contacto";
+
+interface Props {
+  /** Sin título se usa el de Inicio. */
+  titulo?: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${ESTUDIO}` : `${ESTUDIO} | Abogada en Paraguay`;
+---
+
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#10233b" />
+    <link rel="icon" href="/logo/km-simbolo-chico-color.svg" type="image/svg+xml" />
+    <Font cssVariable="--fuente-titulos" preload />
+    <Font cssVariable="--fuente-textos" preload />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <Encabezado />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

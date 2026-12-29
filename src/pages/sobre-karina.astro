@@ -1,0 +1,56 @@
+---
+import consulta from "../assets/fotos/consulta.webp";
+import CitaKarina from "../components/CitaKarina.astro";
+import Contacto from "../components/Contacto.astro";
+import PortadaInterna from "../components/PortadaInterna.astro";
+import Temas from "../components/Temas.astro";
+import Pagina from "../layouts/Pagina.astro";
+---
+
+<Pagina
+  titulo="Sobre Karina Mussa, abogada en Paraguay"
+  descripcion="Karina Mussa es abogada y ejerce en Paraguay desde diciembre de 2018. Acompaña a personas, familias y empresas."
+>
+  <PortadaInterna
+    titulo="Karina Mussa"
+    bajada="Abogada. Ejerce en Paraguay desde diciembre de 2018 y acompaña a personas, familias y empresas que tienen que tomar una decisión con respaldo legal."
+    boton="Contanos tu caso"
+    foto={consulta}
+    alt="Dos sillones, un termo y una guampa sobre una mesa, listos para una consulta"
+  />
+
+  <section class="seccion">
+    <div class="contenedor temas">
+      <h2>Trayectoria y formación</h2>
+      <div class="texto">
+        <p>
+          Karina tiene título universitario en Derecho y se capacita de forma constante. Trabaja en dictámenes, revisión de contratos y gestiones ante instituciones públicas y privadas.
+        </p>
+        <p>
+          Acompaña a empresas desde su constitución hasta su operación diaria, lleva sucesiones y representa a sus clientes en causas civiles y penales.
+        </p>
+        <p>
+          También recibe a quienes llegan de otro país: los guía desde la radicación y la cédula hasta la apertura y el día a día de su empresa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Temas
+    fondo="marfil"
+    titulo="Cómo se nota en la práctica"
+    temas={[
+      { titulo: "Confianza", texto: "Te decimos qué se puede lograr y qué no. Nunca prometemos un resultado." },
+      { titulo: "Claridad", texto: "Cada término legal se explica con palabras comunes." },
+      { titulo: "Cercanía", texto: "Hablamos de personas y situaciones, no de expedientes." },
+      { titulo: "Criterio", texto: "Recomendamos planificar antes de firmar, comprar o mudarse." },
+      { titulo: "Compromiso", texto: "Explicamos los pasos y avisamos cómo sigue cada trámite." },
+    ]}
+  />
+
+  <CitaKarina>
+    <p>Karina Mussa</p>
+  </CitaKarina>
+
+  <Contacto />
+</Pagina>

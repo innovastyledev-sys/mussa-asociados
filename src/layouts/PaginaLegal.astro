@@ -1,0 +1,26 @@
+---
+import Pagina from "./Pagina.astro";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+---
+
+<Pagina titulo={titulo} descripcion={descripcion}>
+  <section class="portada-simple">
+    <div class="contenedor">
+      <h1>{titulo}</h1>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="corrido">
+        <slot />
+      </div>
+    </div>
+  </section>
+</Pagina>

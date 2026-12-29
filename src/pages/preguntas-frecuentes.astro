@@ -1,0 +1,37 @@
+---
+import Preguntas from "../components/Preguntas.astro";
+import { preguntas } from "../data/preguntas";
+import Pagina from "../layouts/Pagina.astro";
+
+const { turno, donde, demora, pago, resultado, socios, firmar, otroPais, testamento, declaratoria } = preguntas;
+
+const grupos = [
+  { titulo: "Sobre la consulta", preguntas: [turno, donde, demora, pago, resultado] },
+  { titulo: "Por situación", preguntas: [socios, firmar, otroPais, testamento, declaratoria] },
+];
+---
+
+<Pagina
+  titulo="Preguntas frecuentes"
+  descripcion="Respuestas simples sobre turnos, zonas de atención, empresas, residencia, herencias y contratos en Paraguay."
+>
+  <section class="portada-simple">
+    <div class="contenedor">
+      <h1>Preguntas frecuentes</h1>
+      <p class="bajada">Si no encontrás tu duda, <a href="/contacto/">escribinos</a>.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      {
+        grupos.map((grupo) => (
+          <div class="grupo-preguntas">
+            <h2>{grupo.titulo}</h2>
+            <Preguntas preguntas={grupo.preguntas} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Pagina>

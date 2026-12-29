@@ -1,0 +1,24 @@
+---
+interface Props {
+  titulo: string;
+  definiciones: { termino: string; texto: string }[];
+}
+
+const { titulo, definiciones } = Astro.props;
+---
+
+<section class="seccion">
+  <div class="contenedor">
+    <h2>{titulo}</h2>
+    <dl class="definiciones">
+      {
+        definiciones.map(({ termino, texto }) => (
+          <div>
+            <dt>{termino}</dt>
+            <dd>{texto}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

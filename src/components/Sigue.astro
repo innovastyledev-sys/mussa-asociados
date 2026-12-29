@@ -1,0 +1,27 @@
+---
+interface Props {
+  titulo: string;
+  texto: string;
+  enlaces: { nombre: string; ruta: string }[];
+}
+
+const { titulo, texto, enlaces } = Astro.props;
+---
+
+<section class="seccion-corta fondo-azul">
+  <div class="contenedor sigue">
+    <div>
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <div class="botones">
+      {
+        enlaces.map(({ nombre, ruta }) => (
+          <a class="boton boton-linea" href={ruta}>
+            {nombre}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

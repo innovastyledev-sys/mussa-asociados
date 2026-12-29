@@ -1,0 +1,26 @@
+---
+import ListaTemas from "./ListaTemas.astro";
+
+interface Props {
+  titulo: string;
+  texto?: string;
+  temas: { titulo: string; texto: string }[];
+  fondo?: "marfil" | "azul";
+  /** Menos aire arriba y abajo, para acercarla a la sección que sigue. */
+  corta?: boolean;
+  /** Títulos de la lista en letra grande. */
+  grande?: boolean;
+}
+
+const { titulo, texto, temas, fondo, corta = false, grande = false } = Astro.props;
+---
+
+<section class:list={[corta ? "seccion-corta" : "seccion", fondo && `fondo-${fondo}`]}>
+  <div class="contenedor temas">
+    <div>
+      <h2>{titulo}</h2>
+      {texto && <p>{texto}</p>}
+    </div>
+    <ListaTemas temas={temas} grande={grande} />
+  </div>
+</section>

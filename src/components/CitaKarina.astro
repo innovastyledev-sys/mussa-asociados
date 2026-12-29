@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import nanduti from "../assets/fotos/nanduti.webp";
+
+interface Props {
+  /** Va chico, arriba de la frase. */
+  titulo?: string;
+}
+
+const { titulo } = Astro.props;
+---
+
+<section class="seccion-amplia fondo-azul karina">
+  <Image
+    class="nanduti"
+    src={nanduti}
+    alt=""
+    widths={[500, 865]}
+    sizes="(max-width: 760px) 400px, 736px"
+  />
+  <div class="contenedor">
+    <div class="texto">
+      {titulo && <h2>{titulo}</h2>}
+      <blockquote>“Mi prioridad es defender tus intereses con rigor técnico y total transparencia desde la primera consulta.”</blockquote>
+      <slot />
+    </div>
+  </div>
+</section>
